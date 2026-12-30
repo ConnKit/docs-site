@@ -5,7 +5,7 @@
 <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/copy.js"></script></head>
 <body><header><div class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><nav><a href="quickstart.html">Docs</a><a href="sdk.html">SDK reference</a><a href="https://github.com/ConnKit/connkit">GitHub ↗</a></nav></div></header>
 <main class="wrap docs"><aside><small>Documentation</small><a  href="quickstart.html">Quickstart</a><a aria-current="page" href="guide.html">Build a buzzer</a><a  href="sdk.html">SDK reference</a><a  href="relay.html">Local relay</a></aside><article><small>ConnKit / Docs</small><h1>Build a buzzer</h1><p class="lead">Connect two static pages with a shared event contract. The host opens a round and the players race to buzz in.</p>
-<p>Start with the <a href="quickstart.html">quickstart checkout</a>. This walkthrough shows the event logic for a minimal variant. Use a TypeScript bundler with the workspace SDK and two module entry points. Give each page one button. For the complete UI, see the <a href="https://github.com/ConnKit/connkit/tree/a5f9670/examples/buzzer/src">working example</a>.</p>
+<p>Start with the <a href="quickstart.html">quickstart checkout</a>. Stop the example server. Create a folder called <code>mini</code> inside <code>examples/buzzer</code> and save the three files below there. This uses the SDK and bundler already installed for the <a href="https://github.com/ConnKit/connkit/tree/a5f9670/examples/buzzer/src">working example</a>.</p>
 <h2>Define the messages</h2><p>Inputs travel to the host. Outputs travel to players. A buzz carries a round number. Check it at runtime because anyone can modify a player page.</p><figure><figcaption>shared.ts<button>Copy</button></figcaption><pre><code><b>import</b> { createClient } <b>from</b> <i>"@connkit/sdk"</i>;
 
 <b>interface</b> Quiz {
@@ -63,6 +63,15 @@ me.on(<i>"winner"</i>, id =&gt; {
   button.disabled = <b>true</b>;
   button.textContent = id === me.id ? <i>"You won!"</i> : <i>"Round over"</i>;
 });</code></pre></figure>
+<h2>Build and play</h2><p>From the ConnKit repository root, run these commands in a POSIX shell. They create two small HTML pages, bundle the scripts and start the local relay.</p>
+<figure><figcaption>Terminal<button>Copy</button></figcaption><pre><code>pnpm build
+cd examples/buzzer
+mkdir -p mini/dist/join
+echo '&lt;button&gt;Open round&lt;/button&gt;&lt;script type=<i>"module"</i> src=<i>"/host.js"</i>&gt;&lt;/script&gt;' &gt; mini/dist/index.html
+echo '&lt;button disabled&gt;Wait for a round&lt;/button&gt;&lt;script type=<i>"module"</i> src=<i>"/player.js"</i>&gt;&lt;/script&gt;' &gt; mini/dist/join/index.html
+pnpm exec esbuild mini/host.ts mini/player.ts --bundle --format=esm --outdir=mini/dist
+node ../../apps/local/dist/cli.js serve mini/dist</code></pre></figure>
+<p>Open the host page, then copy the join URL from its browser console into two new tabs. Click Open round on the host and Buzz on either player. The winning tab should say “You won!” and the other should say “Round over”.</p>
 <p>This example assumes a healthy connection. In a live app, check send results and disable controls when the connection closes. Arrival order can differ from physical press order.</p>
 <a class="next" href="sdk.html">Next · SDK reference →</a></article></main>
 <footer class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><a href="https://github.com/ConnKit/docs-site">Website source ↗</a></footer></body></html>

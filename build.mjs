@@ -107,10 +107,19 @@ pnpm buzzer`,'Terminal')}
 <p>Open the new host URL and scan its QR code from a phone on the same network. LAN traffic is unencrypted. Once dependencies are installed, the example can run offline.</p>
 <p>Keep the host page open. Reloading ends the room, and a disconnected player needs to join again. For network issues, see <a href="relay.html">Local relay</a>.</p>`);
 page('guide','Build a buzzer','Connect two static pages with a shared event contract. The host opens a round and the players race to buzz in.',`
-<p>Start with the <a href="quickstart.html">quickstart checkout</a>. This walkthrough shows the event logic for a minimal variant. Use a TypeScript bundler with the workspace SDK and two module entry points. Give each page one button. For the complete UI, see the <a href="${source}/examples/buzzer/src">working example</a>.</p>
+<p>Start with the <a href="quickstart.html">quickstart checkout</a>. Stop the example server. Create a folder called <code>mini</code> inside <code>examples/buzzer</code> and save the three files below there. This uses the SDK and bundler already installed for the <a href="${source}/examples/buzzer/src">working example</a>.</p>
 <h2>Define the messages</h2><p>Inputs travel to the host. Outputs travel to players. A buzz carries a round number. Check it at runtime because anyone can modify a player page.</p>${code(client,'shared.ts')}
 <h2>Open a room</h2><p>Put the host at <code>index.html</code>. Share the link printed in the browser console with players before clicking the button. Each click opens a new round. Closing the round before sending the result prevents a second winner.</p>${code(host,'host.ts')}
 <h2>Join and buzz</h2><p>Serve the player page at <code>join/index.html</code>. The join link supplies the code. Players joining mid-round wait for the next opening.</p>${code(player,'player.ts')}
+<h2>Build and play</h2><p>From the ConnKit repository root, run these commands in a POSIX shell. They create two small HTML pages, bundle the scripts and start the local relay.</p>
+${code(`pnpm build
+cd examples/buzzer
+mkdir -p mini/dist/join
+echo '<button>Open round</button><script type="module" src="/host.js"></script>' > mini/dist/index.html
+echo '<button disabled>Wait for a round</button><script type="module" src="/player.js"></script>' > mini/dist/join/index.html
+pnpm exec esbuild mini/host.ts mini/player.ts --bundle --format=esm --outdir=mini/dist
+node ../../apps/local/dist/cli.js serve mini/dist`, 'Terminal')}
+<p>Open the host page, then copy the join URL from its browser console into two new tabs. Click Open round on the host and Buzz on either player. The winning tab should say “You won!” and the other should say “Round over”.</p>
 <p>This example assumes a healthy connection. In a live app, check send results and disable controls when the connection closes. Arrival order can differ from physical press order.</p>`);
 page('sdk','SDK reference','Use the same client on both pages. The method you call determines which side of the room you control.',`
 <h2>createClient&lt;Events&gt;(options)</h2>
