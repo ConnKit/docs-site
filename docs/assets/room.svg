@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#a3fd45" stop-opacity=".19"/><stop offset="1" stop-color="#99fe32" stop-opacity="0"/></radialGradient>
+ <linearGradient id="case" x2=".25" y2="1"><stop stop-color="#343936"/><stop offset="1" stop-color="#171a19"/></linearGradient>
+ <linearGradient id="screen" x2=".6" y2="1"><stop stop-color="#d5ff7e"/><stop offset="1" stop-color="#99ef42"/></linearGradient>
+ <pattern id="lines" width="1" height="4" patternUnits="userSpaceOnUse"><path stroke="#1b350c" opacity=".13" d="M0 0h1"/></pattern>
+ <g id="star"><path d="M0 -15Q1 0 14 0Q1 1 0 15Q-1 1 -14 0Q-1 -1 0 -15"/></g>
+ <g id="cursor"><path d="M0 0l14 37 6-14 16-5z" stroke="#0c0e10" stroke-width="4" stroke-linejoin="round"/></g>
+</defs>
+<ellipse cx="300" cy="250" rx="300" ry="245" fill="url(#glow)"/>
+<g stroke="#a5d377" fill="none" opacity=".32" transform="rotate(-23 300 250)">
+<ellipse cx="300" cy="250" rx="271" ry="166" stroke-dasharray="5 7"/>
+<ellipse cx="300" cy="250" rx="229" ry="134"/>
+</g>
+<g fill="#bcff58"><use href="#star" x="217" y="63"/><use href="#star" x="478" y="335"/><circle cx="117" cy="230" r="3"/><circle cx="370" cy="423" r="3"/></g>
+<g fill="#fafbf5"><use href="#star" transform="translate(138 334) scale(.65)"/><use href="#star" transform="translate(401 79) scale(.6)"/><use href="#star" transform="translate(529 243) scale(.8)"/></g>
+<g transform="rotate(-9 300 250)">
+<rect x="166" y="122" width="268" height="294" rx="39" fill="#090b0a" stroke="#656c62" stroke-width="2"/>
+<rect x="166" y="106" width="268" height="294" rx="39" fill="url(#case)" stroke="#83877f" stroke-width="2"/>
+<rect x="183" y="123" width="234" height="182" rx="25" fill="#070907" stroke="#4b504a" stroke-width="2"/>
+<rect x="193" y="133" width="214" height="162" rx="17" fill="url(#screen)"/>
+<path fill="#17220f" d="M250 172h10v10h-10zm90 0h10v10h-10zm-80 10h10v10h-10zm70 0h10v10h-10zm-80 10h100v10h10v10h10v30h-10v-20h-10v20H250v-20h-10v20h-10v-30h10v-10h10zm10 50h10v10h-10zm70 0h10v10h-10zm-80 10h20v10h-20zm80 0h20v10h-20z"/>
+<path stroke="#baff60" stroke-width="10" d="M266 215h10m48 0h10"/>
+<rect x="193" y="133" width="214" height="162" rx="17" fill="url(#lines)"/>
+<path d="M217 326h20v19h19v20h-19v19h-20v-19h-19v-20h19z" fill="#090a09" stroke="#555955" stroke-width="2"/>
+<path d="M217 322h20v19h19v20h-19v19h-20v-19h-19v-20h19z" fill="#292d2a" stroke="#0b0c0b" stroke-width="3"/>
+<g stroke="#080a09" stroke-width="4"><circle cx="349" cy="365" r="18" fill="#603e81"/><circle cx="390" cy="345" r="18" fill="#67982f"/></g>
+<circle cx="349" cy="360" r="16" fill="#c094ff"/><circle cx="390" cy="340" r="16" fill="#bcff58"/>
+<path stroke="#080a09" stroke-width="6" stroke-linecap="round" d="M282 374h10m9 0h10"/>
+</g>
+<g font-family="monospace" font-weight="bold" font-size="15" text-anchor="middle">
+<g transform="translate(143 155)" fill="#c39aff"><use href="#cursor" transform="scale(-1)"/><rect x="-108" y="-59" width="80" height="33" rx="9"/><text x="-68" y="-37" fill="#151018">P1 Mia</text></g>
+<g transform="translate(455 170)" fill="#6ddfff"><use href="#cursor" transform="scale(1 -1)"/><rect x="27" y="-60" width="85" height="33" rx="9"/><text x="69" y="-38" fill="#0b1a20">P2 Leo</text></g>
+<g transform="translate(409 385)" fill="#ff9978"><use href="#cursor"/><rect x="28" y="27" width="85" height="33" rx="9"/><text x="70" y="49" fill="#26100b">P3 Kai</text></g>
+</g></svg>
