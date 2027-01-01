@@ -1,16 +1,4 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local relay · ConnKit</title><meta name="description" content="Serve both pages and route their messages through one local process.">
-<link rel="canonical" href="https://connkit.dev/relay.html">
-<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/copy.js"></script></head>
-<body><header><div class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><nav><a href="quickstart.html">Docs</a><a href="sdk.html">SDK reference</a><a href="https://github.com/ConnKit/connkit">GitHub ↗</a></nav></div></header>
-<main class="wrap docs"><aside><small>Documentation</small><a  href="quickstart.html">Quickstart</a><a  href="guide.html">Build a buzzer</a><a  href="sdk.html">SDK reference</a><a aria-current="page" href="relay.html">Local relay</a></aside><article><small>ConnKit / Docs</small><h1>Local relay</h1><p class="lead">Serve both pages and route their messages through one local process.</p>
-<h2>Serve your build</h2><p>Build your static files with the host at <code>dist/index.html</code> and the player at <code>dist/join/index.html</code>. From the ConnKit checkout, run the compiled CLI with the path to your output folder.</p>
-<figure><figcaption>Terminal<button>Copy</button></figcaption><pre><code>pnpm build
-node apps/local/dist/cli.js serve ./dist --lan --port 4000</code></pre></figure>
-<p>Leave out <code>--lan</code> for laptop-only testing. When enabled, the relay is reachable by other devices on the network. Use a trusted network and keep sensitive data out of messages.</p>
-<h2>Phones cannot connect</h2><ol><li>Use the printed LAN address on the phone. A localhost link points back to the phone itself.</li><li>If the laptop has several interfaces, pass <code>--address</code> with its Wi-Fi IPv4 address alongside <code>--lan</code>.</li><li>Check that the firewall allows the chosen port. Guest Wi-Fi can isolate devices. Try a shared hotspot.</li></ol>
-<h2>Room code rejected</h2><p>Check that both pages use the same relay and app ID. If the host reloaded, share the new code. If a phone went to sleep, rejoin from the current link.</p>
-<h2>Hosting elsewhere</h2><p>Static hosting can serve the two pages. They still need a reachable relay for room creation and WebSocket traffic. GitHub Pages serves this documentation only.</p>
-<a class="next" href="index.html">Back to ConnKit →</a></article></main>
-<footer class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><a href="https://github.com/ConnKit/docs-site">Website source ↗</a></footer></body></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moved to connkit.dev</title>
+<link rel="canonical" href="https://connkit.dev/docs/self-hosting/relay/"><meta http-equiv="refresh" content="0; url=https://connkit.dev/docs/self-hosting/relay/">
+<p>This page moved to <a href="https://connkit.dev/docs/self-hosting/relay/">connkit.dev/docs/self-hosting/relay/</a>.</p></html>

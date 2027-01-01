@@ -1,9 +1,5 @@
-# ConnKit website
+# This repository has moved
 
-Landing page and developer documentation for [ConnKit](https://github.com/ConnKit/connkit). The canonical domain is [connkit.dev](https://connkit.dev).
+The website and documentation of ConnKit are now in [ConnKit/connkit](https://github.com/ConnKit/connkit/tree/main/apps/docs), next to the code they describe. They are published at <https://connkit.dev>.
 
-Edit the content and templates in [build.mjs](build.mjs) and static assets in [docs/assets](docs/assets). Run `node build.mjs` with Node 24 or newer and commit the generated HTML alongside your edits. No packages are required. Open [docs/index.html](docs/index.html) directly to preview.
-
-GitHub Pages publishes the `/docs` directory on `main`. Relative links work on the project URL and custom domain. When updating the SDK examples, update the pinned checkout in the quickstart and the source links together.
-
-Space Grotesk is bundled under the [SIL Open Font License](docs/assets/OFL.txt).
+This repository is archived. Its history has the site as it was before the move. Please open issues and pull requests in [ConnKit/connkit](https://github.com/ConnKit/connkit/issues).

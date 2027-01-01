@@ -1,31 +1,4 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiplayer for live apps · ConnKit</title><meta name="description" content="Build live multiplayer apps with a TypeScript SDK and a local relay. One browser hosts and players join on their phones.">
-<link rel="canonical" href="https://connkit.dev/">
-<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/copy.js"></script></head>
-<body><header><div class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><nav><a href="quickstart.html">Docs</a><a href="sdk.html">SDK reference</a><a href="https://github.com/ConnKit/connkit">GitHub ↗</a></nav></div></header>
-<main class="wrap ">
-<section class="hero"><div><small><span></span> Multiplayer SDK · Early access</small>
-<h1>One screen.<br><em>Everyone plays.</em></h1>
-<p>Build live multiplayer games and interactive apps with TypeScript. One browser hosts. Everyone else joins from their phone.</p>
-<div class="actions"><a class="primary" href="quickstart.html">Get started <span>→</span></a><a href="guide.html">Build a buzzer</a></div></div>
-<img class="art" src="assets/room.svg" alt="Three players around a handheld console with a pixel alien"></section>
-<section class="features"><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg><h2>Host from a browser</h2><p>Run the rules, keep score and pick the winner on the host page.</p></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"/></svg><h2>Join from a phone</h2><p>Share a room code or QR link. Players open your controls in their browser.</p></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><h2>Send typed events</h2><p>Define inputs and replies in TypeScript. Send a private result or update the whole room.</p></div></section>
-<section class="example"><div><small>Inside a room</small><h2>First buzz wins.</h2><p>The relay delivers inputs in arrival order. Your host checks the round and announces the first valid buzz to every player.</p><a href="guide.html">See both sides of the game →</a></div><figure><figcaption>host.ts<button>Copy</button></figcaption><pre><code><b>import</b> { app } <b>from</b> <i>"./shared"</i>;
-
-<b>const</b> room = <b>await</b> app.host();
-console.log(room.code, room.joinUrl(<i>"join/"</i>));
-
-<b>let</b> round = 0;
-<b>let</b> open = <b>false</b>;
-room.on(<i>"buzz"</i>, (player, number) =&gt; {
-  <b>if</b> (!open || number !== round) <b>return</b>;
-  open = <b>false</b>;
-  room.broadcast(<i>"winner"</i>, player.id);
-});
-
-document.querySelector(<i>"button"</i>)!.onclick = () =&gt; {
-  open = <b>true</b>;
-  room.broadcast(<i>"open"</i>, ++round);
-};</code></pre></figure></section></main>
-<footer class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><a href="https://github.com/ConnKit/docs-site">Website source ↗</a></footer></body></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moved to connkit.dev</title>
+<link rel="canonical" href="https://connkit.dev/"><meta http-equiv="refresh" content="0; url=https://connkit.dev/">
+<p>This page moved to <a href="https://connkit.dev/">connkit.dev/</a>.</p></html>
