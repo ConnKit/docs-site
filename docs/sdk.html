@@ -1,32 +1,4 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDK reference · ConnKit</title><meta name="description" content="Use the same client on both pages. The method you call determines which side of the room you control.">
-<link rel="canonical" href="https://connkit.dev/sdk.html">
-<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/copy.js"></script></head>
-<body><header><div class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><nav><a href="quickstart.html">Docs</a><a href="sdk.html">SDK reference</a><a href="https://github.com/ConnKit/connkit">GitHub ↗</a></nav></div></header>
-<main class="wrap docs"><aside><small>Documentation</small><a  href="quickstart.html">Quickstart</a><a  href="guide.html">Build a buzzer</a><a aria-current="page" href="sdk.html">SDK reference</a><a  href="relay.html">Local relay</a></aside><article><small>ConnKit / Docs</small><h1>SDK reference</h1><p class="lead">Use the same client on both pages. The method you call determines which side of the room you control.</p>
-<h2>createClient&lt;Events&gt;(options)</h2>
-<p>Import <code>createClient</code> from <code>@connkit/sdk</code>. Define <code>input</code> and <code>output</code> as maps from event names to JSON payload types. See the <a href="guide.html">typed example</a>.</p>
-<dl><dt>appId</dt><dd>Required. Use lowercase letters, digits and hyphens. Both pages need the same ID. Separate apps can use the same room code.</dd>
-<dt>endpoint</dt><dd>HTTP or HTTPS origin of the relay. Defaults to the current page’s origin.</dd>
-<dt>validate</dt><dd>Optional input and output validator maps. Return the parsed value or throw to reject it. A thrown error triggers <code>onError</code> with <code>INVALID_DATA</code>. Events without validators pass through unchecked.</dd>
-<dt>messages</dt><dd>Override error messages for your interface or locale.</dd></dl>
-<h2>Host a room</h2>
-<figure><figcaption>TypeScript<button>Copy</button></figcaption><pre><code><b>const</b> room = <b>await</b> app.host({ maxPlayers: 12 });
-<b>const</b> url = room.joinUrl(<i>"join/"</i>);
-<b>const</b> stop = room.onJoin(player =&gt; console.log(player.id));
-room.on(<i>"buzz"</i>, (player, round, timing) =&gt; {
-  console.log(player.id, round, timing.seq);
-});</code></pre></figure>
-<p><code>room.code</code> is the shareable code. <code>room.players</code> maps IDs to players. Track changes with <code>onJoin</code> and <code>onLeave</code>. Call the returned function, such as <code>stop()</code>, to unsubscribe.</p>
-<p>Use <code>room.broadcast(event, data)</code> for all players or <code>player.send(event, data)</code> for one. Input timing contains a sequence number, epoch and relay receipt time. Use <code>await player.kick()</code> to remove a player or <code>room.close()</code> to end the room.</p>
-<h2>Join a room</h2>
-<figure><figcaption>TypeScript<button>Copy</button></figcaption><pre><code><b>const</b> me = <b>await</b> app.join(code);
-me.on(<i>"open"</i>, round =&gt; console.log(<i>"Round"</i>, round));
-me.onClose(error =&gt; console.log(error.message));</code></pre></figure>
-<p>Read <code>me.id</code> for your player ID. Send inputs to the host with <code>me.send(event, data)</code>. Use <code>me.nextInputId()</code> for an action identifier and <code>me.leave()</code> to exit.</p>
-<h2>Handle delivery and disconnects</h2>
-<p>Sends return <code>SENT</code>, <code>BACKPRESSURE</code> or <code>DISCONNECTED</code>. A successful send means the local connection accepted the message. Use an explicit reply when your UI needs confirmation.</p>
-<p>Catch rejected host and join promises. After connecting, use <code>onError</code> for individual message failures and <code>onClose</code> for a lost connection. Your own close or leave does not trigger that callback.</p>
-<a class="next" href="relay.html">Next · Local relay →</a></article></main>
-<footer class="wrap"><a class="logo" href="index.html"><img width="34" height="34" alt="" src="assets/logo.svg">ConnKit</a><a href="https://github.com/ConnKit/docs-site">Website source ↗</a></footer></body></html>
+<html lang="en"><meta charset="utf-8"><title>Moved to connkit.dev</title>
+<link rel="canonical" href="https://connkit.dev/docs/reference/client/"><meta http-equiv="refresh" content="0; url=https://connkit.dev/docs/reference/client/">
+<p>This page moved to <a href="https://connkit.dev/docs/reference/client/">connkit.dev/docs/reference/client/</a>.</p></html>
